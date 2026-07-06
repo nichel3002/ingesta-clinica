@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingesta-clinica
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ingesta-clinica
+  template:
+    metadata:
+      labels:
+        app: ingesta-clinica
+    spec:
+      containers:
+        - name: ingesta-clinica
+          image: ingesta-clinica:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ingesta-secret
+                  key: apiKey
